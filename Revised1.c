@@ -1,11 +1,28 @@
 #include<stdio.h>
+#include<malloc.h>
   struct Node{
    int data;
    struct Node *next;
   } ;
-
+     //  function to add a node at the end of the linked list
+   void addNode(struct Node* *lastNode,int data){
+     // we can't pass through pass a reference directly though address of pointer so pass though pointer to pointer
+        struct Node *newNode=(struct Node*)malloc(sizeof(struct Node));
+          newNode->data=data;
+          newNode->next=NULL;
+          (*lastNode)->next=newNode;
+          (*lastNode)=(*lastNode)->next;
+     }
+     // function to print the linked list
+       void printList(struct Node *head){
+        struct Node *current=head;
+          while(current!=NULL){
+            printf("%d\n",current->data);
+            current=current->next;
+          }
+      }
  void main(){
-      printf("Hello Computer!\n");
+      printf("Hello Computer!\n");   
     //    int a=10,b=20,c=30;
     //     printf("%d%d%d\n",a,c,b); 
     //      printf("%d\n%d\n%d\n", a, b, c);
@@ -25,10 +42,18 @@
         head->data=10;
         head->next=NULL;
         printf("%d\n",head->data);
-         
+         printf("%d\n",sizeof(struct Node));
+         struct Node *lastNode=head;
+          addNode(&lastNode,20);
+          addNode(&lastNode,30);
+          addNode(&lastNode,40);
+          printList(head);
 
 
  }
+     
+       
+     
   int add(int *arr){
         int sum=0;
          printf("%d\n",*arr);
