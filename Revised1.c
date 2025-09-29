@@ -41,14 +41,26 @@
       struct Node *head= ( struct Node*)malloc(sizeof(struct Node));
         head->data=10;
         head->next=NULL;
-        printf("%d\n",head->data);
-         printf("%d\n",sizeof(struct Node));
-         struct Node *lastNode=head;
-          addNode(&lastNode,20);
-          addNode(&lastNode,30);
-          addNode(&lastNode,40);
-          printList(head);
-
+        // printf("%d\n",head->data);
+        //  printf("%d\n",sizeof(struct Node));
+        //  struct Node *lastNode=head;
+        //   addNode(&lastNode,20);
+        //   addNode(&lastNode,30);
+        //   addNode(&lastNode,40);
+        //  printList(head);
+        // void pointer  
+         void *ptr;
+          printf("%d\n",sizeof(ptr));
+         int x=10;
+         char c='d';
+        double dl=20.0;
+         ptr=&x;
+         printf("%d\n",*(int*)ptr);
+         ptr=&c;
+         printf("%c\n",*(char*)ptr);
+         ptr=&dl;
+         printf("%lf\n",*(double*)ptr);
+        //   delete(head); manualiy free the memory;
 
  }
      
